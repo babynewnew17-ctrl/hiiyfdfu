@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>萌萌單字手帳｜三麗鷗風 50 卡英文單字測驗</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: M PLUS Rounded 1c & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            choco: {
+              DEFAULT: '#5D4037',
+              soft: '#8D6E63',
+              dark: '#4E342E'
+            },
+            cream: {
+              DEFAULT: '#FFFDF9',
+              warm: '#FFF5EC',
+              border: '#F3E1D6'
+            },
+            pastel: {
+              pink: '#FFD6E4',
+              pinkDeep: '#FF8FAB',
+              mint: '#CFF5E7',
+              yellow: '#FFF0B8',
+              lavender: '#E8DCFF',
+              sky: '#D6F0FF',
+              peach: '#FFE0CC'
+            }
+          },
+          fontFamily: {
+            rounded: ['"Nunito"', '"M PLUS Rounded 1c"', '"PingFang TC"', '"Microsoft JhengHei"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: "Nunito", "M PLUS Rounded 1c", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: #FFF7F2;
+      background-image:
+        radial-gradient(#FFE3EC 1.5px, transparent 1.5px),
+        radial-gradient(#E3F4FF 1.5px, #FFF7F2 1.5px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      color: #5D4037;
+    }
+
+    /* Gummy 3D Tactile Buttons */
+    .btn-gummy {
+      border: 2.5px solid #5D4037;
+      border-radius: 1.25rem;
+      box-shadow: 0 4px 0 #5D4037;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+      cursor: pointer;
+    }
+    .btn-gummy:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #5D4037;
+    }
+    .btn-gummy:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-gummy-sm {
+      border: 2px solid #5D4037;
+      border-radius: 0.9rem;
+      box-shadow: 0 3px 0 #5D4037;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+      cursor: pointer;
+    }
+    .btn-gummy-sm:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #5D4037;
+    }
+
+    /* Card Surface Patterns (Never Plain White!) */
+    .bg-pat-n {
+      background-color: #FFF8E7;
+      background-image:
+        linear-gradient(90deg, rgba(255, 214, 165, 0.28) 50%, transparent 50%),
+        linear-gradient(rgba(255, 214, 165, 0.28) 50%, transparent 50%);
+      background-size: 18px 18px;
+    }
+    .bg-pat-r {
+      background-color: #FFEBF2;
+      background-image:
+        linear-gradient(90deg, rgba(255, 166, 193, 0.26) 50%, transparent 50%),
+        linear-gradient(rgba(255, 166, 193, 0.26) 50%, transparent 50%);
+      background-size: 16px 16px;
+    }
+    .bg-pat-sr {
+      background: linear-gradient(155deg, #2D2A5E 0%, #5F4B8B 48%, #B48CE2 100%);
+    }
+    .bg-pat-ssr {
+      background: repeating-linear-gradient(
+        -45deg,
+        #FFE4EE,
+        #FFE4EE 10px,
+        #FFF4CC 10px,
+        #FFF4CC 20px,
+        #DFF6FF 20px,
+        #DFF6FF 30px
+      );
+    }
+    .bg-pat-ur {
+      background: linear-gradient(135deg, #FFD6EC 0%, #FFF1BA 25%, #CCF7EA 50%, #D4ECFF 75%, #EAD8FF 100%);
+    }
+
+    /* Holographic Shimmer for SR / SSR / UR */
+    @keyframes holoSweep {
+      0% { background-position: -150% 0; }
+      100% { background-position: 250% 0; }
+    }
+    .holo-overlay {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      mix-blend-mode: overlay;
+      background-size: 220% 220%;
+      animation: holoSweep 4.2s linear infinite;
+    }
+    .holo-sr {
+      background-image: linear-gradient(115deg, transparent 25%, rgba(255,255,255,0.45) 45%, rgba(215,190,255,0.5) 55%, transparent 75%);
+      opacity: 0.65;
+    }
+    .holo-ssr {
+      background-image: linear-gradient(115deg, transparent 20%, rgba(255,230,140,0.6) 40%, rgba(255,255,255,0.75) 50%, rgba(255,175,215,0.6) 60%, transparent 80%);
+      opacity: 0.8;
+    }
+    .holo-ur {
+      background-image: linear-gradient(115deg,
+        transparent 10%,
+        rgba(255, 138, 198, 0.7) 25%,
+        rgba(255, 232, 130, 0.75) 40%,
+        rgba(130, 250, 215, 0.75) 55%,
+        rgba(150, 200, 255, 0.75) 70%,
+        rgba(215, 160, 255, 0.7) 82%,
+        transparent 95%
+      );
+      opacity: 0.9;
+      animation-duration: 3s;
+    }
+
+    /* 3D Card Flip for Gacha */
+    .perspective-1000 { perspective: 1000px; }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card-inner.flipped { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-back { transform: rotateY(180deg); }
+
+    /* Pack Tear & Shake Animations */
+    @keyframes packWiggle {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-4deg) scale(1.03); }
+      75% { transform: rotate(4deg) scale(1.03); }
+    }
+    .animate-pack-wiggle { animation: packWiggle 0.38s ease-in-out 2; }
+
+    @keyframes shakeWrong {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .animate-shake { animation: shakeWrong 0.38s ease; }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.8); }
+      100% { opacity: 0; transform: translate(-50%, -70px) scale(1.35); }
+    }
+    .particle-float {
+      position: fixed;
+      pointer-events: none;
+      z-index: 90;
+      animation: floatUp 0.85s ease-out forwards;
+    }
+
+    /* Silhouette for Unowned Cards */
+    .silhouette-svg {
+      filter: brightness(0) saturate(100%) invert(27%) sepia(14%) saturate(900%) hue-rotate(330deg) brightness(95%) contrast(88%);
+      opacity: 0.22;
+    }
+
+    /* Animated Soundwave Bars for Listening Mode */
+    @keyframes waveBounce {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .soundwave-bar {
+      animation: waveBounce 0.9s infinite ease-in-out;
+      transform-origin: center;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #E3C9BE; border-radius: 999px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col select-none">
+
+  <!-- =================================================================== -->
+  <!-- TOP COMPACT STATUS BAR                                              -->
+  <!-- =================================================================== -->
+  <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b-2 border-choco/20 px-3 sm:px-6 py-2.5 shadow-sm">
+    <div class="max-w-4xl mx-auto flex items-center justify-between gap-2">
+      <!-- Coins -->
+      <div class="inline-flex items-center gap-1.5 bg-pastel-yellow border-2 border-choco rounded-full px-3 py-1 shadow-[0_2px_0_#5D4037]">
+        <span class="text-base leading-none">🪙</span>
+        <span id="topCoins" class="font-extrabold text-sm sm:text-base text-choco">500</span>
+      </div>
+
+      <!-- Current Quiz Scope / Deck Name -->
+      <button id="topDeckBadge" type="button" class="inline-flex items-center gap-1.5 bg-white hover:bg-cream-warm border-2 border-choco/30 rounded-full px-3 py-1 text-xs sm:text-sm font-extrabold text-choco truncate max-w-[46vw] sm:max-w-xs cursor-pointer transition-colors" title="點擊管理題庫">
+        <span id="topDeckName" class="truncate">📚 內建題庫 (全部)</span>
+      </button>
+
+      <!-- Streak -->
+      <div class="inline-flex items-center gap-1 bg-pastel-pink border-2 border-choco rounded-full px-3 py-1 shadow-[0_2px_0_#5D4037]">
+        <span class="text-sm leading-none">🔥</span>
+        <span id="topStreak" class="font-extrabold text-sm sm:text-base text-choco">0</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- =================================================================== -->
+  <!-- MAIN STAGE                                                          -->
+  <!-- =================================================================== -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-3 sm:px-6 pt-3 pb-24 flex flex-col">
+
+    <!-- ================================================================= -->
+    <!-- TAB 1: 考試 (4 MODES + 4-CHOICE 2x2 + STAR & MASTERY)             -->
+    <!-- ================================================================= -->
+    <section id="tab-quiz" class="tab-panel flex-1 flex flex-col justify-center py-2 sm:py-3 gap-3.5 max-w-2xl w-full mx-auto">
+
+      <!-- 4 Quiz Modes Switcher -->
+      <div class="bg-white border-2 border-choco/25 rounded-2xl p-2 shadow-sm">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+          <button id="modeEn2ZhBtn" type="button" class="btn-gummy-sm bg-pastel-pink py-1.5 px-2 text-xs font-extrabold text-choco truncate">
+            🔤 英選中
+          </button>
+          <button id="modeZh2EnBtn" type="button" class="btn-gummy-sm bg-cream-warm py-1.5 px-2 text-xs font-extrabold text-choco truncate">
+            🈷️ 中選英
+          </button>
+          <button id="modeListenBtn" type="button" class="btn-gummy-sm bg-cream-warm py-1.5 px-2 text-xs font-extrabold text-choco truncate">
+            🎧 聽力模式
+          </button>
+          <button id="modeSpellBtn" type="button" class="btn-gummy-sm bg-cream-warm py-1.5 px-2 text-xs font-extrabold text-choco truncate">
+            ⌨️ 拼單字
+          </button>
+        </div>
+      </div>
+
+      <!-- Quiz Scope Switcher -->
+      <div class="bg-white border-2 border-choco/25 rounded-2xl p-2.5 shadow-sm space-y-2">
+        <div class="grid grid-cols-3 gap-1.5">
+          <button id="scopeCustomBtn" type="button" class="btn-gummy-sm bg-cream-warm py-1.5 px-2 text-[11px] sm:text-xs font-extrabold text-choco truncate">
+            ⭐ 自訂單字 (<span id="scopeCustomCount">0</span>)
+          </button>
+          <button id="scopeBuiltinBtn" type="button" class="btn-gummy-sm bg-pastel-pink py-1.5 px-2 text-[11px] sm:text-xs font-extrabold text-choco truncate">
+            📚 內建題庫
+          </button>
+          <button id="scopeAllBtn" type="button" class="btn-gummy-sm bg-cream-warm py-1.5 px-2 text-[11px] sm:text-xs font-extrabold text-choco truncate">
+            ✨ 全部單字
+          </button>
+          <button id="scopeStarredBtn" type="button" class="btn-gummy-sm bg-cream-warm py-1.5 px-2 text-[11px] sm:text-xs font-extrabold text-choco truncate">
+            🌟 只考星號 (<span id="scopeStarredCount">0</span>)
+          </button>
+          <button id="scopeUnmasteredBtn" type="button" class="btn-gummy-sm bg-cream-warm py-1.5 px-2 text-[11px] sm:text-xs font-extrabold text-choco truncate">
+            🌱 只考未熟練 (<span id="scopeUnmasteredCount">0</span>)
+          </button>
+          <button id="scopeMistakesBtn" type="button" class="btn-gummy-sm bg-cream-warm py-1.5 px-2 text-[11px] sm:text-xs font-extrabold text-choco truncate">
+            🔥 錯題複習 (<span id="scopeMistakesCount">0</span>)
+          </button>
+        </div>
+
+        <!-- Built-in Level Selector -->
+        <div id="builtinLevelRow" class="flex items-center gap-2 pt-0.5">
+          <span class="text-xs font-extrabold text-choco-soft shrink-0">選擇難度：</span>
+          <select id="builtinLevelSelect" class="flex-1 bg-cream-warm border-2 border-choco/25 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-extrabold text-choco focus:outline-none focus:border-choco">
+            <option value="all">全部 Level 1–6 (60字)</option>
+            <option value="level-1">Level 1 (基礎)</option>
+            <option value="level-2">Level 2 (初級)</option>
+            <option value="level-3">Level 3 (中級)</option>
+            <option value="level-4">Level 4 (中高)</option>
+            <option value="level-5">Level 5 (高級)</option>
+            <option value="level-6">Level 6 (終極)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Partner Bubble + Auto-Pronounce & Audio Controls -->
+      <div class="flex items-center justify-between gap-2 flex-wrap sm:flex-nowrap">
+        <div class="flex items-center gap-2.5 bg-white border-2 border-choco/20 rounded-2xl px-3 py-1.5 shadow-sm min-w-0 flex-1">
+          <div id="quizPartnerAvatar" class="w-11 h-11 rounded-xl bg-cream-warm border border-choco/15 flex items-center justify-center shrink-0 overflow-hidden"></div>
+          <div class="min-w-0">
+            <div id="quizPartnerName" class="text-[11px] font-bold text-choco-soft truncate">萌萌小夥伴</div>
+            <div id="quizPartnerMsg" class="text-xs font-extrabold text-choco truncate">一起背單字賺金幣抽卡吧！</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="autoPronounceToggleBtn" type="button" class="inline-flex items-center gap-1.5 bg-white border-2 border-choco/25 hover:border-choco rounded-xl px-2.5 py-1.5 text-xs font-extrabold text-choco cursor-pointer transition-colors" title="切換自動英文發音">
+            <span>🗣️ 自動發音</span>
+            <span id="autoPronouncePill" class="px-1.5 py-0.5 rounded-full text-[10px] bg-pastel-mint border border-choco/25">開</span>
+          </button>
+          <button id="soundToggleBtn" type="button" class="w-9 h-9 rounded-xl bg-white border-2 border-choco/20 flex items-center justify-center text-choco hover:bg-cream-warm cursor-pointer" title="答題音效開關">🔊</button>
+        </div>
+      </div>
+
+      <!-- Mistake Review Mode Banner -->
+      <div id="mistakeModeBanner" class="hidden bg-pastel-pink/75 border-2 border-choco rounded-2xl px-4 py-2 flex items-center justify-between text-xs sm:text-sm font-extrabold text-choco">
+        <span>📝 錯題複習模式進行中（待複習 <span id="mistakeBannerCount">0</span> 題）</span>
+        <button id="exitMistakeModeBtn" type="button" class="underline text-choco-dark cursor-pointer shrink-0 ml-2">關閉返回</button>
+      </div>
+
+      <!-- Combo Energy Bar -->
+      <div class="bg-white border-2 border-choco rounded-2xl p-3 shadow-[0_4px_0_rgba(93,64,55,0.12)]">
+        <div class="flex items-center justify-between text-xs font-extrabold mb-1.5">
+          <span class="flex items-center gap-1.5 text-choco">
+            <span>⚡ 連擊能量條</span>
+            <span id="comboBadge" class="px-2 py-0.5 rounded-full bg-pastel-yellow border border-choco/30 text-[11px]">Combo x0</span>
+          </span>
+          <span id="comboRewardHint" class="text-choco-soft">答對 +10 🪙</span>
+        </div>
+        <div class="w-full h-3.5 bg-cream-warm rounded-full border-2 border-choco/25 overflow-hidden p-0.5">
+          <div id="comboBarFill" class="h-full rounded-full bg-gradient-to-r from-[#FFB3C6] via-[#FFE08A] to-[#9BE8C1] transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Main Question Card -->
+      <div id="quizCard" class="bg-white border-[2.5px] border-choco rounded-3xl p-5 sm:p-7 shadow-[0_6px_0_rgba(93,64,55,0.12)] text-center relative">
+        <!-- Empty / Insufficient State -->
+        <div id="quizEmptyState" class="hidden py-4 space-y-3">
+          <div id="quizEmptyIcon" class="text-4xl">🎀</div>
+          <p id="quizEmptyTitle" class="font-extrabold text-base sm:text-lg text-choco leading-snug"></p>
+          <p id="quizEmptyDesc" class="text-xs sm:text-sm font-bold text-choco-soft"></p>
+          <div class="flex flex-wrap justify-center gap-2.5 pt-2">
+            <button id="goAddWordsBtn" type="button" class="btn-gummy bg-pastel-mint px-5 py-2.5 text-sm font-extrabold text-choco">📚 前往題庫管理</button>
+            <button id="switchToBuiltinBtn" type="button" class="btn-gummy-sm bg-pastel-yellow px-4 py-2.5 text-xs sm:text-sm font-extrabold text-choco">✨ 考內建題庫</button>
+          </div>
+        </div>
+
+        <!-- Active Question Display -->
+        <div id="quizQuestionBox" class="space-y-3">
+          <!-- Meta Row: Mastery & Star -->
+          <div class="flex items-center justify-between gap-2 pb-1">
+            <div id="quizMasteryBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cream-warm border border-choco/20 text-xs font-extrabold text-choco">
+              <span>熟練度</span>
+              <span id="quizMasteryDots" class="tracking-widest text-pastel-pinkDeep">○○○</span>
+              <span id="quizMasteryText" class="text-choco-soft">0/3</span>
+            </div>
+            <button id="quizStarBtn" type="button" class="btn-gummy-sm bg-cream-warm px-3 py-1 text-xs font-extrabold text-choco inline-flex items-center gap-1" title="加入／取消星號收藏">
+              <span id="quizStarIcon">☆</span>
+              <span id="quizStarLabel">收藏星號</span>
+            </button>
+          </div>
+
+          <!-- Standard Prompt -->
+          <div id="quizStandardPrompt" class="inline-flex items-center justify-center gap-3 flex-wrap pt-1">
+            <h1 id="quizWordDisplay" class="text-3xl sm:text-5xl font-extrabold text-choco tracking-tight break-words">airport</h1>
+            <button id="speakWordBtn" type="button" class="btn-gummy-sm bg-pastel-sky px-3 py-2 flex items-center gap-1 text-xs sm:text-sm font-extrabold text-choco" title="朗讀英文發音">
+              <span>🔊</span><span>發音</span>
+            </button>
+          </div>
+
+          <!-- Listening Mode Prompt -->
+          <div id="quizListenPrompt" class="hidden py-2 flex flex-col items-center gap-3">
+            <button id="listenReplayBigBtn" type="button" class="btn-gummy bg-pastel-sky px-6 py-4 inline-flex items-center gap-3 text-base sm:text-lg font-extrabold text-choco">
+              <span class="text-2xl">🔊</span>
+              <span>點擊重聽發音</span>
+              <span class="inline-flex items-end gap-1 h-5">
+                <span class="soundwave-bar w-1 h-3 bg-choco rounded-full" style="animation-delay: 0s"></span>
+                <span class="soundwave-bar w-1 h-5 bg-choco rounded-full" style="animation-delay: 0.15s"></span>
+                <span class="soundwave-bar w-1 h-4 bg-choco rounded-full" style="animation-delay: 0.3s"></span>
+                <span class="soundwave-bar w-1 h-5 bg-choco rounded-full" style="animation-delay: 0.45s"></span>
+              </span>
+            </button>
+            <span class="text-xs font-bold text-choco-soft">（聽力測驗中：英文單字已隱藏）</span>
+          </div>
+
+          <p id="quizPromptHint" class="text-sm font-bold text-choco-soft">請選出正確的中文意思（英選中・四選一）</p>
+        </div>
+      </div>
+
+      <!-- 4-Choice 2×2 Gummy Grid -->
+      <div id="choiceOptionsGrid" class="grid grid-cols-2 gap-3 sm:gap-4"></div>
+
+      <!-- Spell / Typing Input Box -->
+      <div id="typingQuizBox" class="hidden space-y-3">
+        <div class="flex gap-2">
+          <input id="typingAnswerInput" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="請輸入英文單字後按 Enter..." class="flex-1 px-4 py-3.5 text-base sm:text-lg font-extrabold bg-white border-[2.5px] border-choco rounded-2xl focus:outline-none focus:ring-2 focus:ring-pastel-pinkDeep" />
+          <button id="typingHintBtn" type="button" class="btn-gummy bg-pastel-yellow px-4 py-3 text-sm font-extrabold text-choco shrink-0">💡 提示</button>
+        </div>
+        <div id="typingHintBar" class="hidden bg-pastel-yellow/60 border-2 border-choco/30 rounded-xl px-4 py-
